@@ -428,6 +428,8 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 
+import { matchesProductSearch } from '@/utils/productSearch';
+
 const props = defineProps({
   products: Array,
   categories: Array,
@@ -484,11 +486,7 @@ const filteredProducts = computed(() => {
 
   // Filter by search
   if (searchQuery.value) {
-    const query = searchQuery.value.toLowerCase();
-    filtered = filtered.filter(product =>
-      product.name.toLowerCase().includes(query) ||
-      product.barcode.includes(query)
-    );
+    filtered = filtered.filter(product => matchesProductSearch(product, searchQuery.value));
   }
 
   // Filter by category

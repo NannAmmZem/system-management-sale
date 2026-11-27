@@ -78,6 +78,7 @@ class ProductController extends Controller
             'barcode' => 'required|string|unique:products,barcode',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'description' => 'nullable|string',
+            'search_keywords' => 'nullable|string|max:2000',
             'status' => 'nullable|in:active,inactive'
         ]);
 
@@ -136,6 +137,7 @@ class ProductController extends Controller
             'barcode' => 'required|string|unique:products,barcode,' . $product->id,
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'description' => 'nullable|string',
+            'search_keywords' => 'nullable|string|max:2000',
             'status' => 'nullable|in:active,inactive'
         ]);
         

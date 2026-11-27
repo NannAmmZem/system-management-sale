@@ -33,6 +33,7 @@ const form = useForm({
     qty: 0,
     alert_qty: 10,
     description: '',
+    search_keywords: '',
     status: 'active',
     image: null,
 });
@@ -58,6 +59,7 @@ const openEdit = (item) => {
     form.qty = item.qty || 0;
     form.alert_qty = item.alert_qty || 10;
     form.description = item.description || '';
+    form.search_keywords = item.search_keywords || '';
     form.status = item.status || 'active';
     form.image = null; // Reset file input
     
@@ -120,6 +122,7 @@ const submit = () => {
         formData.append('qty', form.qty);
         formData.append('alert_qty', form.alert_qty);
         formData.append('description', form.description || '');
+        formData.append('search_keywords', form.search_keywords || '');
         formData.append('status', form.status || 'active');
         
         // Add image if present
@@ -522,7 +525,22 @@ const showSnackbar = (message, color = 'success') => {
                             
                             <!-- Description -->
                             <v-col cols="12">
-                                <v-textarea 
+                                <v-textarea
+                                    v-model="form.search_keywords"
+                                    label="Search keywords / aliases"
+                                    hint="Comma-separated alternate names, e.g. banana, fruit, fruits, ផ្លែឈើ, ចេក"
+                                    persistent-hint
+                                    variant="outlined"
+                                    rows="2"
+                                    color="amber"
+                                    bg-color="rgba(255,255,255,0.1)"
+                                    class="glass-input"
+                                    :error-messages="form.errors.search_keywords"
+                                ></v-textarea>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <v-textarea
                                     v-model="form.description" 
                                     label="Description"
                                     variant="outlined" 

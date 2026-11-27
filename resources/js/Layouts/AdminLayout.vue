@@ -80,12 +80,12 @@ const toggleDrawer = () => {
       :temporary="mobile"
       @click="rail = false"
       elevation="5"
-      color="grey-darken-4"
+      color="surface"
       :width="mobile ? 280 : 256"
     >
       <v-list-item
         :class="mobile ? 'py-3' : 'py-4'"
-        :prepend-avatar="'https://ui-avatars.com/api/?name=' + (user?.name || 'Admin') + '&background=random'"
+        :prepend-avatar="'https://ui-avatars.com/api/?name=' + (user?.name || 'Admin') + '&background=C99542&color=211B18'"
         :title="user?.name || 'User'"
         :subtitle="user?.roles && user.roles.length > 0 ? user.roles[0].toUpperCase() : 'STAFF'" 
         nav
@@ -113,7 +113,7 @@ const toggleDrawer = () => {
           v-for="(item, i) in items" 
           :key="i"
           :value="item"
-          color="amber-accent-4"
+          color="primary"
           @click.prevent="navigateTo(item.route)"
           class="mb-1"
         >
@@ -128,7 +128,7 @@ const toggleDrawer = () => {
         <div class="pa-2">
             <v-btn 
                 block 
-                color="red-darken-3" 
+                color="primary"
                 prepend-icon="mdi-logout" 
                 v-if="!rail || mobile"
                 @click="logout"
@@ -137,7 +137,7 @@ const toggleDrawer = () => {
             </v-btn>
             <v-btn 
                 icon="mdi-logout" 
-                color="red-darken-3" 
+                color="primary"
                 variant="text" 
                 v-else
                 @click="logout"
@@ -148,7 +148,7 @@ const toggleDrawer = () => {
 
     <v-app-bar 
       elevation="1" 
-      color="grey-darken-4"
+      color="surface"
       :height="mobile ? 56 : 64"
     >
       <!-- Mobile Menu Button -->
@@ -160,7 +160,7 @@ const toggleDrawer = () => {
       ></v-btn>
 
       <v-app-bar-title class="font-weight-bold d-flex align-center">
-         <v-icon icon="mdi-coffee" color="amber" class="mr-2"></v-icon>
+         <v-icon icon="mdi-coffee" color="primary" class="mr-2"></v-icon>
          <span :class="mobile ? 'text-body-1' : 'text-h6'">
            {{ mobile ? 'SMS' : 'Sale Management System' }}
          </span>
@@ -171,7 +171,7 @@ const toggleDrawer = () => {
       <Link :href="route('home')">
           <v-btn 
             variant="outlined" 
-            color="amber" 
+            color="primary"
             :size="mobile ? 'small' : 'default'"
             :class="mobile ? 'mr-2' : 'mr-4'"
           >
@@ -186,7 +186,7 @@ const toggleDrawer = () => {
       ></v-btn>
     </v-app-bar>
 
-    <v-main class="bg-grey-darken-3"> 
+    <v-main class="bg-background">
       <v-container 
         fluid 
         :class="mobile ? 'pa-4' : 'pa-6'"

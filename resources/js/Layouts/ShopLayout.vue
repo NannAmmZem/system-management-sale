@@ -37,7 +37,7 @@ const handleSearch = () => {
         // Navigate to home page with search query
         router.visit(route('home'), {
             data: { search: searchQuery.value.trim() },
-            preserveState: true,
+            preserveState: false,
             preserveScroll: false,
         });
     }

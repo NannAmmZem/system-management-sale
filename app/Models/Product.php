@@ -23,7 +23,8 @@ class Product extends Model
         'alert_qty',
         'image',
         'status',
-        'description'
+        'description',
+        'search_keywords',
     ];
 
     // Add image URL accessor

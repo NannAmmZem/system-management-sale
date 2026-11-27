@@ -32,6 +32,7 @@ class PosController extends Controller
                         'category' => $product->category,
                         'image_url' => $product->image_url,
                         'description' => $product->description,
+                        'search_keywords' => $product->search_keywords,
                         'status' => $product->status
                     ];
                 }),
@@ -159,13 +160,26 @@ class PosController extends Controller
 
     public function searchProduct(Request $request)
     {
-        $query = $request->get('query');
+        $query = (string) $request->get('query', '');
+        $normalizedQuery = preg_replace('/[^\p{L}\p{N}\p{M}]+/u', ' ', $query) ?? $query;
+        $terms = preg_split('/\s+/u', trim($normalizedQuery), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         
         $products = Product::where('qty', '>', 0)
-            ->where(function ($q) use ($query) {
-                $q->where('name_en', 'like', "%{$query}%")
-                  ->orWhere('name', 'like', "%{$query}%")
-                  ->orWhere('barcode', 'like', "%{$query}%");
+            ->where(function ($q) use ($terms) {
+                foreach ($terms as $term) {
+                    $q->where(function ($termQuery) use ($term) {
+                        $pattern = "%{$term}%";
+
+                        $termQuery->where('name_en', 'like', $pattern)
+                            ->orWhere('name_kh', 'like', $pattern)
+                            ->orWhere('barcode', 'like', $pattern)
+                            ->orWhere('description', 'like', $pattern)
+                            ->orWhere('search_keywords', 'like', $pattern)
+                            ->orWhereHas('category', function ($categoryQuery) use ($pattern) {
+                                $categoryQuery->where('name', 'like', $pattern);
+                            });
+                    });
+                }
             })
             ->with('category')
             ->limit(10)

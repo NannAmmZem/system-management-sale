@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useForm } from '@inertiajs/vue3';
+import { matchesProductSearch } from '@/utils/productSearch';
 
 const props = defineProps({ products: Array }); // Passed from Controller
 const cart = ref([]);
@@ -8,10 +9,7 @@ const search = ref('');
 
 // Computed Property for instant search filtering
 const filteredProducts = computed(() => {
-    return props.products.filter(p => 
-        p.name_en.toLowerCase().includes(search.value.toLowerCase()) || 
-        p.barcode.includes(search.value)
-    );
+    return props.products.filter(product => matchesProductSearch(product, search.value));
 });
 
 const addToCart = (product) => {

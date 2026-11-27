@@ -4,6 +4,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import { useProductStore } from '@/Stores/productStore';
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import axios from 'axios';
+import { matchesProductSearch } from '@/utils/productSearch';
 
 const store = useProductStore();
 const page = usePage();
@@ -99,13 +100,7 @@ const filteredProducts = computed(() => {
     
     // Search filter
     if (searchQuery.value) {
-        const query = searchQuery.value.toLowerCase();
-        filtered = filtered.filter(product => 
-            product.name_en?.toLowerCase().includes(query) ||
-            product.name_kh?.toLowerCase().includes(query) ||
-            product.description?.toLowerCase().includes(query) ||
-            product.category?.name?.toLowerCase().includes(query)
-        );
+        filtered = filtered.filter(product => matchesProductSearch(product, searchQuery.value));
     }
     
     // Category filter

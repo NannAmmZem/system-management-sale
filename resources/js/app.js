@@ -48,7 +48,7 @@ createInertiaApp({
         return app.mount(el);
     },
     progress: {
-        color: '#00704A', // Starbucks green
+        color: '#2196F3',
         showSpinner: false, // We have our own loading indicator
     },
 });

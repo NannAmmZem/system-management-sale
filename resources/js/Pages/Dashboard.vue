@@ -58,20 +58,20 @@ const salesChartData = computed(() => ({
     {
       label: 'Sales ($)',
       data: props.charts.sales.map(item => item.sales),
-      borderColor: '#1976D2',
-      backgroundColor: 'rgba(25, 118, 210, 0.1)',
+      borderColor: '#C99542',
+      backgroundColor: 'rgba(201, 149, 66, 0.14)',
       tension: 0.4,
       fill: true,
-      pointBackgroundColor: '#1976D2',
-      pointBorderColor: '#fff',
+      pointBackgroundColor: '#C99542',
+      pointBorderColor: '#F1E7D7',
       pointBorderWidth: 2,
       pointRadius: 4
     },
     {
       label: 'Orders',
       data: props.charts.sales.map(item => item.orders),
-      borderColor: '#FF9800',
-      backgroundColor: 'rgba(255, 152, 0, 0.1)',
+      borderColor: '#F1E7D7',
+      backgroundColor: 'rgba(241, 231, 215, 0.12)',
       tension: 0.4,
       fill: false,
       yAxisID: 'y1'
@@ -83,16 +83,13 @@ const categoryChartData = computed(() => ({
   labels: props.charts.categories.map(item => item.name),
   datasets: [{
     data: props.charts.categories.map(item => item.revenue),
-    backgroundColor: [
-      '#FF6384',
-      '#36A2EB', 
-      '#FFCE56',
-      '#4BC0C0',
-      '#9966FF'
-    ],
-    borderWidth: 0,
+    backgroundColor: props.charts.categories.map((_, index) =>
+      `rgba(201, 149, 66, ${[1, 0.78, 0.58, 0.4, 0.24][index % 5]})`
+    ),
+    borderColor: '#2D2622',
+    borderWidth: 2,
     hoverBorderWidth: 3,
-    hoverBorderColor: '#fff'
+    hoverBorderColor: '#F1E7D7'
   }]
 }));
 
@@ -101,21 +98,11 @@ const topProductsChartData = computed(() => ({
   datasets: [{
     label: 'Revenue ($)',
     data: props.charts.topProducts.map(item => item.revenue),
-    backgroundColor: [
-      'rgba(255, 99, 132, 0.8)',
-      'rgba(54, 162, 235, 0.8)',
-      'rgba(255, 206, 86, 0.8)',
-      'rgba(75, 192, 192, 0.8)',
-      'rgba(153, 102, 255, 0.8)'
-    ],
-    borderColor: [
-      'rgba(255, 99, 132, 1)',
-      'rgba(54, 162, 235, 1)',
-      'rgba(255, 206, 86, 1)',
-      'rgba(75, 192, 192, 1)',
-      'rgba(153, 102, 255, 1)'
-    ],
-    borderWidth: 2,
+    backgroundColor: props.charts.topProducts.map((_, index) =>
+      `rgba(201, 149, 66, ${[1, 0.78, 0.58, 0.4, 0.24][index % 5]})`
+    ),
+    borderColor: '#C99542',
+    borderWidth: 1,
     borderRadius: 8
   }]
 }));
@@ -130,33 +117,33 @@ const chartOptions = {
   plugins: {
     legend: {
       labels: {
-        color: '#fff',
+        color: '#F1E7D7',
         usePointStyle: true,
         padding: 20
       }
     },
     tooltip: {
-      backgroundColor: 'rgba(0,0,0,0.8)',
-      titleColor: '#fff',
-      bodyColor: '#fff',
-      borderColor: 'rgba(255,255,255,0.2)',
+      backgroundColor: '#211B18',
+      titleColor: '#F1E7D7',
+      bodyColor: '#F1E7D7',
+      borderColor: 'rgba(241, 231, 215, 0.2)',
       borderWidth: 1
     }
   },
   scales: {
     x: {
-      ticks: { color: '#fff' },
-      grid: { color: 'rgba(255,255,255,0.1)' }
+      ticks: { color: '#F1E7D7' },
+      grid: { color: 'rgba(241, 231, 215, 0.1)' }
     },
     y: {
-      ticks: { color: '#fff' },
-      grid: { color: 'rgba(255,255,255,0.1)' }
+      ticks: { color: '#F1E7D7' },
+      grid: { color: 'rgba(241, 231, 215, 0.1)' }
     },
     y1: {
       type: 'linear',
       display: true,
       position: 'right',
-      ticks: { color: '#fff' },
+      ticks: { color: '#F1E7D7' },
       grid: { drawOnChartArea: false }
     }
   }
@@ -169,15 +156,15 @@ const doughnutOptions = {
     legend: {
       position: 'bottom',
       labels: {
-        color: '#fff',
+        color: '#F1E7D7',
         padding: 20,
         usePointStyle: true
       }
     },
     tooltip: {
-      backgroundColor: 'rgba(0,0,0,0.8)',
-      titleColor: '#fff',
-      bodyColor: '#fff'
+      backgroundColor: '#211B18',
+      titleColor: '#F1E7D7',
+      bodyColor: '#F1E7D7'
     }
   }
 };
@@ -297,13 +284,7 @@ const getTimeAgo = (date) => {
 };
 
 const getStatusColor = (status) => {
-  const colors = {
-    'completed': 'success',
-    'pending': 'warning', 
-    'cancelled': 'error',
-    'processing': 'info'
-  };
-  return colors[status] || 'grey';
+  return status === 'cancelled' ? 'secondary' : 'primary';
 };
 
 const getActivityIcon = (type) => {
@@ -318,12 +299,7 @@ const getActivityIcon = (type) => {
 
 // Computed properties
 const connectionStatusColor = computed(() => {
-  const colors = {
-    'connected': 'success',
-    'connecting': 'warning',
-    'error': 'error'
-  };
-  return colors[connectionStatus.value] || 'grey';
+  return 'primary';
 });
 
 const connectionStatusIcon = computed(() => {
@@ -407,7 +383,7 @@ onUnmounted(() => {
                 color="primary"
                 :size="$vuetify.display.mobile ? 'small' : 'default'"
               >
-                <v-badge :content="unreadNotifications" :model-value="unreadNotifications > 0" color="error">
+                <v-badge :content="unreadNotifications" :model-value="unreadNotifications > 0" color="primary">
                   <v-icon :size="$vuetify.display.mobile ? 20 : 24">mdi-bell</v-icon>
                 </v-badge>
               </v-btn>
@@ -431,7 +407,7 @@ onUnmounted(() => {
                     class="border-b"
                   >
                     <template #prepend>
-                      <v-avatar :color="notification.type" :size="$vuetify.display.mobile ? 32 : 40">
+                      <v-avatar color="primary" :size="$vuetify.display.mobile ? 32 : 40">
                         <v-icon color="white" :size="$vuetify.display.mobile ? 16 : 20">{{ notification.icon }}</v-icon>
                       </v-avatar>
                     </template>
@@ -478,7 +454,7 @@ onUnmounted(() => {
         <v-alert
           v-for="notification in notifications.filter(n => n.autoRemove).slice(0, 3)"
           :key="notification.id"
-          :type="notification.type"
+          color="primary"
           variant="tonal"
           closable
           class="mb-3 notification-alert"
@@ -512,7 +488,7 @@ onUnmounted(() => {
       >
         <v-card 
           class="stat-card" 
-          :color="stat.color"
+          color="surface"
           variant="flat"
           :height="$vuetify.display.mobile ? 140 : 160"
         >
@@ -529,8 +505,8 @@ onUnmounted(() => {
                   {{ stat.subtitle }}
                 </div>
               </div>
-              <v-avatar :size="$vuetify.display.mobile ? 48 : 60" :color="stat.color" variant="tonal">
-                <v-icon :size="$vuetify.display.mobile ? 24 : 30" :color="stat.color">{{ stat.icon }}</v-icon>
+              <v-avatar :size="$vuetify.display.mobile ? 48 : 60" color="primary" variant="tonal">
+                <v-icon :size="$vuetify.display.mobile ? 24 : 30" color="primary">{{ stat.icon }}</v-icon>
               </v-avatar>
             </div>
             
@@ -539,7 +515,7 @@ onUnmounted(() => {
               <div v-if="stat.trend !== undefined">
                 <v-chip 
                   size="x-small" 
-                  :color="stat.trend > 0 ? 'success' : stat.trend < 0 ? 'error' : 'grey'"
+                  :color="stat.trend < 0 ? 'secondary' : 'primary'"
                   variant="flat"
                 >
                   <v-icon start size="12">
@@ -554,14 +530,14 @@ onUnmounted(() => {
                   :model-value="stat.percentage"
                   :size="$vuetify.display.mobile ? 32 : 40"
                   width="3"
-                  :color="stat.color"
+                  color="primary"
                 >
                   <span class="text-caption text-white">{{ stat.percentage }}%</span>
                 </v-progress-circular>
               </div>
               
               <div v-if="stat.alert">
-                <v-icon color="warning" :size="$vuetify.display.mobile ? 16 : 20">mdi-alert-circle</v-icon>
+                <v-icon color="primary" :size="$vuetify.display.mobile ? 16 : 20">mdi-alert-circle</v-icon>
               </div>
             </div>
           </v-card-text>
@@ -581,7 +557,7 @@ onUnmounted(() => {
               <span v-if="!$vuetify.display.xs">(Last 30 Days)</span>
             </span>
             <v-spacer />
-            <v-chip size="x-small" color="success" variant="flat">
+            <v-chip size="x-small" color="primary" variant="flat">
               <v-icon start size="12">mdi-trending-up</v-icon>
               Live
             </v-chip>
@@ -599,7 +575,7 @@ onUnmounted(() => {
       <v-col cols="12" lg="4">
         <v-card class="chart-card" :height="$vuetify.display.mobile ? 350 : 450">
           <v-card-title class="d-flex align-center">
-            <v-icon class="mr-2" color="warning" :size="$vuetify.display.mobile ? 20 : 24">mdi-chart-pie</v-icon>
+            <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-chart-pie</v-icon>
             <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Category Performance</span>
           </v-card-title>
           <v-card-text :style="{ height: $vuetify.display.mobile ? '280px' : '380px' }">
@@ -618,7 +594,7 @@ onUnmounted(() => {
       <v-col cols="12" lg="6">
         <v-card class="chart-card" :height="$vuetify.display.mobile ? 350 : 400">
           <v-card-title class="d-flex align-center">
-            <v-icon class="mr-2" color="success" :size="$vuetify.display.mobile ? 20 : 24">mdi-trophy</v-icon>
+            <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-trophy</v-icon>
             <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Top Products</span>
           </v-card-title>
           <v-card-text :style="{ height: $vuetify.display.mobile ? '280px' : '330px' }">
@@ -634,10 +610,10 @@ onUnmounted(() => {
       <v-col cols="12" lg="6">
         <v-card class="data-card" :height="$vuetify.display.mobile ? 350 : 400">
           <v-card-title class="d-flex align-center">
-            <v-icon class="mr-2" color="info" :size="$vuetify.display.mobile ? 20 : 24">mdi-timeline</v-icon>
+            <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-timeline</v-icon>
             <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Recent Activities</span>
             <v-spacer />
-            <v-chip size="x-small" color="info" variant="flat">
+            <v-chip size="x-small" color="primary" variant="flat">
               {{ activities.length }}
             </v-chip>
           </v-card-title>
@@ -646,7 +622,7 @@ onUnmounted(() => {
               <v-timeline-item
                 v-for="activity in activities"
                 :key="activity.type + activity.time"
-                :dot-color="activity.color"
+                dot-color="primary"
                 size="small"
               >
                 <template #icon>
@@ -675,10 +651,10 @@ onUnmounted(() => {
       <v-col cols="12" lg="6">
         <v-card class="data-card">
           <v-card-title class="d-flex align-center flex-wrap">
-            <v-icon class="mr-2" color="success" :size="$vuetify.display.mobile ? 20 : 24">mdi-receipt</v-icon>
+            <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-receipt</v-icon>
             <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Recent Sales</span>
             <v-spacer />
-            <v-chip size="x-small" color="success" variant="flat">
+            <v-chip size="x-small" color="primary" variant="flat">
               {{ tables.recentSales.length }}
             </v-chip>
           </v-card-title>
@@ -698,7 +674,7 @@ onUnmounted(() => {
                   <tr v-for="sale in tables.recentSales.slice(0, 8)" :key="sale.id">
                     <td :class="['font-weight-medium', $vuetify.display.mobile ? 'text-caption' : '']">#{{ sale.order_number }}</td>
                     <td :class="$vuetify.display.mobile ? 'text-caption' : ''" v-if="!$vuetify.display.xs">{{ sale.customer_name || 'Walk-in' }}</td>
-                    <td :class="['text-success font-weight-bold', $vuetify.display.mobile ? 'text-caption' : '']">${{ sale.total }}</td>
+                    <td :class="['text-primary font-weight-bold', $vuetify.display.mobile ? 'text-caption' : '']">${{ sale.total }}</td>
                     <td>
                       <v-chip 
                         size="x-small" 
@@ -724,12 +700,12 @@ onUnmounted(() => {
           <v-col cols="12">
             <v-card class="data-card mb-4">
               <v-card-title class="d-flex align-center flex-wrap">
-                <v-icon class="mr-2" color="warning" :size="$vuetify.display.mobile ? 20 : 24">mdi-alert-circle</v-icon>
+                <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-alert-circle</v-icon>
                 <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Low Stock</span>
                 <v-spacer />
                 <v-chip 
                   size="x-small" 
-                  :color="tables.lowStock.length > 0 ? 'warning' : 'success'" 
+                  color="primary"
                   variant="flat"
                 >
                   {{ tables.lowStock.length }}
@@ -743,7 +719,7 @@ onUnmounted(() => {
                     class="border-b"
                   >
                     <template #prepend>
-                      <v-avatar color="warning" :size="$vuetify.display.mobile ? 28 : 32">
+                      <v-avatar color="primary" :size="$vuetify.display.mobile ? 28 : 32">
                         <v-icon color="white" :size="$vuetify.display.mobile ? 14 : 16">mdi-package-variant</v-icon>
                       </v-avatar>
                     </template>
@@ -753,7 +729,7 @@ onUnmounted(() => {
                     </v-list-item-title>
 
                     <template #append>
-                      <v-chip size="x-small" color="warning" variant="flat">
+                      <v-chip size="x-small" color="primary" variant="flat">
                         {{ product.qty }}/{{ product.alert_qty }}
                       </v-chip>
                     </template>
@@ -771,10 +747,10 @@ onUnmounted(() => {
           <v-col cols="12">
             <v-card class="data-card">
               <v-card-title class="d-flex align-center flex-wrap">
-                <v-icon class="mr-2" color="info" :size="$vuetify.display.mobile ? 20 : 24">mdi-clock-check</v-icon>
+                <v-icon class="mr-2" color="primary" :size="$vuetify.display.mobile ? 20 : 24">mdi-clock-check</v-icon>
                 <span :class="$vuetify.display.mobile ? 'text-body-1' : 'text-h6'">Today's Attendance</span>
                 <v-spacer />
-                <v-chip size="x-small" color="info" variant="flat">
+                <v-chip size="x-small" color="primary" variant="flat">
                   {{ tables.attendance.length }}
                 </v-chip>
               </v-card-title>
@@ -787,7 +763,7 @@ onUnmounted(() => {
                   >
                     <template #prepend>
                       <v-avatar 
-                        :color="attendance.clock_out ? 'success' : 'primary'" 
+                        color="primary"
                         :size="$vuetify.display.mobile ? 28 : 32"
                       >
                         <v-icon color="white" :size="$vuetify.display.mobile ? 14 : 16">
@@ -818,7 +794,7 @@ onUnmounted(() => {
 
     <!-- Last Update Info -->
     <div class="text-center mt-6">
-      <v-chip variant="outlined" color="grey">
+      <v-chip variant="outlined" color="primary">
         <v-icon start>mdi-update</v-icon>
         Last updated: {{ lastUpdate ? lastUpdate.toLocaleTimeString() : 'Never' }}
       </v-chip>
@@ -828,9 +804,8 @@ onUnmounted(() => {
 
 <style scoped>
 .stat-card {
-  background: linear-gradient(135deg, var(--v-theme-surface) 0%, rgba(255,255,255,0.05) 100%);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
+  background-color: rgb(var(--v-theme-surface)) !important;
+  border: 1px solid rgba(241, 231, 215, 0.12);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -843,7 +818,8 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  background: linear-gradient(90deg, transparent, #C99542, transparent);
+  opacity: 0.65;
   animation: shimmer 2s infinite;
 }
 
@@ -853,9 +829,8 @@ onUnmounted(() => {
 }
 
 .chart-card, .data-card {
-  background: rgba(255,255,255,0.02);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255,255,255,0.1);
+  background-color: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(241, 231, 215, 0.12);
   transition: all 0.3s ease;
 }
 
