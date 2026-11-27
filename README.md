@@ -1,13 +1,17 @@
-#### Roles Admin and staff ####
-admin@gmail.com
-password
-============
-staff@gmail.com
-password
-============
-##### if normal user or customer can register
+# Sale Management System
 
+## Updates pushed to `sms_nit` (`d577c1f`)
 
+- Restored the dark admin dashboard palette with blue accents and gold charts.
+- Improved product search on the shop and POS: partial and multi-word searches cover English and Khmer names, barcodes, descriptions, categories, and product aliases.
+- Fixed the shop header search so submitted queries filter and display matching products.
+- Added editable **Search keywords / aliases** to product create/edit. The existing Banana product includes `banana`, `fruit`, `fruits`, `ផ្លែឈើ`, and `ចេក`.
+
+To make a different phrase find a product, edit that product and add the phrase to **Search keywords / aliases**. For example, add `orange juice, ទឹកក្រូច` to the product you want those searches to find.
+
+## Deployment
+
+Run `php artisan migrate` after deploying so the product search-keywords column is added. Configure `.env`, database contents, and product image files separately; local copies of these files are not included in the repository.
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
